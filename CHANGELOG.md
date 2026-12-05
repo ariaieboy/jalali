@@ -2,6 +2,18 @@
 
 All notable changes to `jalali` will be documented in this file.
 
+## 1.3.0 - 2026-12-05
+
+### What's Changed
+
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/ariaieboy/jalali/pull/19
+* Bump ramsey/composer-install from 3 to 4 by @dependabot[bot] in https://github.com/ariaieboy/jalali/pull/18
+* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/ariaieboy/jalali/pull/20
+* Bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/ariaieboy/jalali/pull/21
+* Update pestphp/pest requirement from ^4 to ^5 by @dependabot[bot] in https://github.com/ariaieboy/jalali/pull/22
+
+**Full Changelog**: https://github.com/ariaieboy/jalali/compare/1.2.1...1.3.0
+
 ## 1.2.1 - 2026-01-28
 
 ### What's Changed
