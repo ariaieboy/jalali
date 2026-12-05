@@ -2,6 +2,10 @@
 
 All notable changes to `jalali` will be documented in this file.
 
+## 1.3.1 - 2026-12-05
+
+**Full Changelog**: https://github.com/ariaieboy/jalali/compare/1.3.0...1.3.1
+
 ## 1.3.0 - 2026-12-05
 
 ### What's Changed
