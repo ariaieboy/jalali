@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 final class JalaliTest extends TestCase
 {
-    public function testCreateFromConstructor()
+    public function test_create_from_constructor()
     {
         $jDate = new Jalali(1397, 1, 25);
         $this->assertTrue($jDate instanceof Jalali);
@@ -19,7 +19,7 @@ final class JalaliTest extends TestCase
         $this->assertEquals($jDate->format('Y-m-d H:i:s'), '1397-01-25 00:00:00');
     }
 
-    public function testGetDayOfYear()
+    public function test_get_day_of_year()
     {
         $jDate = new Jalali(1397, 1, 25);
         $this->assertEquals($jDate->getDayOfYear(), 25);
@@ -38,7 +38,7 @@ final class JalaliTest extends TestCase
         $this->assertEquals($jDate->getDayOfYear(), 366);
     }
 
-    public function testModifiers()
+    public function test_modifiers()
     {
         $jDate = new Jalali(1397, 1, 18);
 
@@ -87,7 +87,7 @@ final class JalaliTest extends TestCase
         $this->assertEquals('1398-12-29', $jDate->addMonths(36)->format('Y-m-d'));
     }
 
-    public function testForge()
+    public function test_forge()
     {
         $jDate = Jalali::forge(strtotime('now'));
         $this->assertTrue($jDate instanceof Jalali);
@@ -103,7 +103,7 @@ final class JalaliTest extends TestCase
         $this->assertEquals('1397-12-24', $jDate->format('Y-m-d'));
     }
 
-    public function testMaximumYearFormatting()
+    public function test_maximum_year_formatting()
     {
         $jDate = Jalali::fromFormat('Y-m-d', '1800-12-01');
         $this->assertEquals(1800, $jDate->getYear());
@@ -114,7 +114,7 @@ final class JalaliTest extends TestCase
         $this->assertEquals(1416, $jDate->format('Y'));
     }
 
-    public function testGetWeekOfMonth()
+    public function test_get_week_of_month()
     {
         $jDate = new Jalali(1400, 1, 8);
         $this->assertEquals($jDate->getWeekOfMonth(), 2);
@@ -159,7 +159,7 @@ final class JalaliTest extends TestCase
         $this->assertEquals($jDate->getWeekOfMonth(), 2);
     }
 
-    public function testGetFirstDayOfWeek()
+    public function test_get_first_day_of_week()
     {
         $jDate = new Jalali(1401, 1, 23);
         $this->assertEquals($jDate->getFirstDayOfWeek()->format('Y-m-d'), '1401-01-20');
@@ -174,7 +174,7 @@ final class JalaliTest extends TestCase
         $this->assertEquals($jDate->getFirstDayOfWeek()->format('Y-m-d'), '1400-08-15');
     }
 
-    public function testGetFirstDayOfMonth()
+    public function test_get_first_day_of_month()
     {
         $jDate = new Jalali(1401, 1, 23);
         $this->assertEquals($jDate->getFirstDayOfMonth()->format('Y-m-d'), '1401-01-01');
@@ -189,7 +189,7 @@ final class JalaliTest extends TestCase
         $this->assertEquals($jDate->getFirstDayOfMonth()->format('Y-m-d'), '1398-10-01');
     }
 
-    public function testGetFirstDayOfYear()
+    public function test_get_first_day_of_year()
     {
         $jDate = new Jalali(1401, 6, 11);
         $this->assertEquals($jDate->getFirstDayOfYear()->format('Y-m-d'), '1401-01-01');
@@ -204,25 +204,25 @@ final class JalaliTest extends TestCase
         $this->assertEquals($jDate->getFirstDayOfYear()->format('Y-m-d'), '1393-01-01');
     }
 
-    public function testAddDay()
+    public function test_add_day()
     {
         $jDate = new Jalali(1401, 6, 31);
         $this->assertEquals($jDate->addDay()->format('Y-m-d'), '1401-07-01');
     }
 
-    public function testSubDay()
+    public function test_sub_day()
     {
         $jDate = new Jalali(1401, 6, 1);
         $this->assertEquals($jDate->subDay()->format('Y-m-d'), '1401-05-31');
     }
 
-    public function testGetLastWeek()
+    public function test_get_last_week()
     {
         $jDate = new Jalali(1401, 6, 8);
         $this->assertEquals($jDate->getLastWeek()->format('Y-m-d'), '1401-06-01');
     }
 
-    public function testGetLastMonth()
+    public function test_get_last_month()
     {
         $jDate = new Jalali(1401, 6, 8);
         $this->assertEquals($jDate->getLastMonth()->format('Y-m-d'), '1401-05-08');

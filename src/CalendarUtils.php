@@ -71,7 +71,7 @@ class CalendarUtils
         $year = $georgianDateArr[0];
         $month = $georgianDateArr[1];
         $day = $georgianDateArr[2];
-        $georgianDate = new \DateTime();
+        $georgianDate = new \DateTime;
         $georgianDate->setDate($year, $month, $day);
 
         return $georgianDate;
@@ -306,10 +306,10 @@ class CalendarUtils
         $stamp = ($stamp !== false) ? $stamp : time();
         $dateTime = static::createDateTime($stamp, $timezone);
 
-        //Find what to replace
+        // Find what to replace
         $chars = ((bool) preg_match_all('/([a-zA-Z]{1})/', $format, $chars)) ? $chars[0] : [];
 
-        //Intact Keys
+        // Intact Keys
         $intact = ['B', 'h', 'H', 'g', 'G', 'i', 's', 'I', 'U', 'u', 'Z', 'O', 'P'];
         $intact = self::filterArray($chars, $intact);
         $intactValues = [];
@@ -317,9 +317,9 @@ class CalendarUtils
         foreach ($intact as $k => $v) {
             $intactValues[$k] = $dateTime->format($v);
         }
-        //End Intact Keys
+        // End Intact Keys
 
-        //Changed Keys
+        // Changed Keys
         [$year, $month, $day] = [(int) $dateTime->format('Y'), (int) $dateTime->format('n'), (int) $dateTime->format('j')];
         [$jYear, $jMonth, $jDay] = self::toJalali($year, $month, $day);
 
@@ -355,7 +355,7 @@ class CalendarUtils
         foreach ($keys as $k => $key) {
             $v = '';
             switch ($key) {
-                //Day
+                // Day
                 case 'd':
                     $v = sprintf('%02d', $jDay);
                     break;
@@ -385,11 +385,11 @@ class CalendarUtils
                     }
                     self::$temp['z'] = (string) $v;
                     break;
-                    //Week
+                    // Week
                 case 'W':
                     $v = is_int((int) self::$temp['z'] / 7) ? ((int) self::$temp['z'] / 7) : intval((int) self::$temp['z'] / 7 + 1);
                     break;
-                    //Month
+                    // Month
                 case 'F':
                     $v = self::getMonthName($jMonth);
                     break;
@@ -405,7 +405,7 @@ class CalendarUtils
                 case 't':
                     $v = ($jMonth === 12) ? (self::isLeapJalaliYear($jYear) ? 30 : 29) : ($jMonth > 6 ? 30 : 31);
                     break;
-                    //Year
+                    // Year
                 case 'L':
                     $tmpObj = static::createDateTime(time() - 31536000, $timezone);
                     $v = $tmpObj->format('L');
@@ -420,14 +420,14 @@ class CalendarUtils
                         $v = '0'.$v;
                     }
                     break;
-                    //Time
+                    // Time
                 case 'a':
                     $v = ($dateTime->format('a') === 'am') ? 'ق.ظ' : 'ب.ظ';
                     break;
                 case 'A':
                     $v = ($dateTime->format('A') === 'AM') ? 'قبل از ظهر' : 'بعد از ظهر';
                     break;
-                    //Full Dates
+                    // Full Dates
                 case 'c':
                     $v = $jYear.'-'.sprintf('%02d', $jMonth).'-'.sprintf('%02d', $jDay).'T';
                     $v .= $dateTime->format('H').':'.$dateTime->format('i').':'.$dateTime->format('s').$dateTime->format('P');
@@ -439,7 +439,7 @@ class CalendarUtils
                     ).' '.self::getMonthName($jMonth, true);
                     $v .= ' '.$jYear.' '.$dateTime->format('H').':'.$dateTime->format('i').':'.$dateTime->format('s').' '.$dateTime->format('P');
                     break;
-                    //Timezone
+                    // Timezone
                 case 'e':
                     $v = $dateTime->format('e');
                     break;
@@ -449,9 +449,9 @@ class CalendarUtils
             }
             $values[$k] = $v;
         }
-        //End Changed Keys
+        // End Changed Keys
 
-        //Merge
+        // Merge
         $keys = array_merge($intact, $keys);
         $values = array_merge($intactValues, $values);
 
@@ -546,10 +546,10 @@ class CalendarUtils
             '%',
         ];
 
-        //Change Strftime format to Date format
+        // Change Strftime format to Date format
         $format = str_replace($str_format_code, $date_format_code, $format);
 
-        //Convert to date
+        // Convert to date
         return self::date($format, $stamp, $timezone);
     }
 

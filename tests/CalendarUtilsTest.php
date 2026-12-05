@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 class CalendarUtilsTest extends TestCase
 {
-    public function testCheckDate()
+    public function test_check_date()
     {
         $this->assertTrue(CalendarUtils::checkDate(1391, 2, 30, true));
         $this->assertFalse(CalendarUtils::checkDate(1395, 13, 10, true));
@@ -19,25 +19,25 @@ class CalendarUtilsTest extends TestCase
         $this->assertFalse(CalendarUtils::checkDate(2015, 12, 31, true));
     }
 
-    public function testToJalali()
+    public function test_to_jalali()
     {
         $this->assertTrue(CalendarUtils::toJalali(2016, 5, 7) === [1395, 2, 18]);
         $this->assertFalse(CalendarUtils::toJalali(2015, 5, 7) === [1394, 2, 18]);
     }
 
-    public function testToGregorian()
+    public function test_to_gregorian()
     {
         $this->assertTrue(CalendarUtils::toGregorian(1395, 2, 18) === [2016, 5, 7]);
         $this->assertFalse(CalendarUtils::toGregorian(1394, 2, 18) === [2015, 5, 7]);
     }
 
-    public function testIsLeapJalaliYear()
+    public function test_is_leap_jalali_year()
     {
         $this->assertTrue(CalendarUtils::isLeapJalaliYear(1395));
         $this->assertFalse(CalendarUtils::isLeapJalaliYear(1394));
     }
 
-    public function testStrftime()
+    public function test_strftime()
     {
         $table = [
             [
@@ -64,7 +64,7 @@ class CalendarUtilsTest extends TestCase
         }
     }
 
-    public function testFormatMonthName()
+    public function test_format_month_name()
     {
         $months = range(1, 12);
 
@@ -95,7 +95,7 @@ class CalendarUtilsTest extends TestCase
         }
     }
 
-    public function test_parseFromPersian()
+    public function test_parse_from_persian()
     {
         $jalaliDate = '1393/03/27';
         $date = CalendarUtils::parseFromFormat('Y/m/d', $jalaliDate);
@@ -110,17 +110,17 @@ class CalendarUtilsTest extends TestCase
         $this->assertEquals(0, $date['second']);
     }
 
-    public function testCreateDateTimeFormFormat()
+    public function test_create_date_time_form_format()
     {
         $jdate = '1394/11/25 15:00:00';
         $gDateTime = CalendarUtils::createDatetimeFromFormat('Y/m/d H:i:s', $jdate);
 
-        $this->assertTrue($gDateTime instanceof \DateTime);
+        $this->assertTrue($gDateTime instanceof DateTime);
 
         $this->assertTrue($gDateTime->format('Y-m-d H:i:s') === '2016-02-14 15:00:00');
     }
 
-    public function testCreateCarbonFormFormat()
+    public function test_create_carbon_form_format()
     {
         $jdate = '1394/11/25 15:00:00';
         $carbon = CalendarUtils::createCarbonFromFormat('Y/m/d H:i:s', $jdate);
@@ -139,7 +139,7 @@ class CalendarUtilsTest extends TestCase
         $this->assertEquals('2039-01-01', $carbon->format('Y-m-d'));
     }
 
-    public function testTimezone()
+    public function test_timezone()
     {
         date_default_timezone_set('Asia/Tehran');
         $tehranDate = Jalali::now();
