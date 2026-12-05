@@ -623,7 +623,23 @@ class CalendarUtils
     }
 
     /**
-     * @return array{'year':int,'month':int,'day':int,'hour':int,'minute':int,'second':int}
+     * @return array{
+     *     year:int,
+     *     month:int,
+     *     day:int,
+     *     hour:int,
+     *     minute:int,
+     *     second:int,
+     *     error_count:int,
+     *     errors:array<int, string>,
+     *     fraction:string,
+     *     warning_count:int,
+     *     warnings:array<int, string>,
+     *     is_localtime:int,
+     *     zone_type:int,
+     *     zone:int,
+     *     is_dst:string
+     * }
      */
     public static function parseFromFormat(string $format, string $date): array
     {
@@ -666,7 +682,6 @@ class CalendarUtils
         }
 
         $dt = [];
-        $dt['error_count'] = 0;
         // now try to match it
         if (preg_match('#^'.$regex.'$#', $date, $dt)) {
             foreach ($dt as $k => $v) {
@@ -680,29 +695,31 @@ class CalendarUtils
         } else {
             $dt['error_count'] = 1;
         }
-        $dt['errors'] = [];
-        $dt['fraction'] = '';
-        $dt['warning_count'] = 0;
-        $dt['warnings'] = [];
-        $dt['is_localtime'] = 0;
-        $dt['zone_type'] = 0;
-        $dt['zone'] = 0;
-        $dt['is_dst'] = '';
 
-        if (is_string($dt['year']) && strlen($dt['year']) === 2) {
+        $year = isset($dt['year']) ? (int) $dt['year'] : 0;
+        if (isset($dt['year']) && is_string($dt['year']) && strlen($dt['year']) === 2) {
             $now = Jalali::forge('now');
             $x = (int) $now->format('Y') - (int) $now->format('y');
-            $dt['year'] = (int) $dt['year'] + $x;
+            $year = (int) $dt['year'] + $x;
         }
 
-        $dt['year'] = isset($dt['year']) ? (int) $dt['year'] : 0;
-        $dt['month'] = isset($dt['month']) ? (int) $dt['month'] : 0;
-        $dt['day'] = isset($dt['day']) ? (int) $dt['day'] : 0;
-        $dt['hour'] = isset($dt['hour']) ? (int) $dt['hour'] : 0;
-        $dt['minute'] = isset($dt['minute']) ? (int) $dt['minute'] : 0;
-        $dt['second'] = isset($dt['second']) ? (int) $dt['second'] : 0;
-
-        return $dt;
+        return [
+            'year' => $year,
+            'month' => isset($dt['month']) ? (int) $dt['month'] : 0,
+            'day' => isset($dt['day']) ? (int) $dt['day'] : 0,
+            'hour' => isset($dt['hour']) ? (int) $dt['hour'] : 0,
+            'minute' => isset($dt['minute']) ? (int) $dt['minute'] : 0,
+            'second' => isset($dt['second']) ? (int) $dt['second'] : 0,
+            'error_count' => isset($dt['error_count']) ? (int) $dt['error_count'] : 0,
+            'errors' => [],
+            'fraction' => '',
+            'warning_count' => 0,
+            'warnings' => [],
+            'is_localtime' => 0,
+            'zone_type' => 0,
+            'zone' => 0,
+            'is_dst' => '',
+        ];
     }
 
     /**
